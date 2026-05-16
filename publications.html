@@ -4,74 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>研究業績 | Takuya Matsumoto / 松本 卓也</title>
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/IE9.js"></script>
-<![endif]-->
 <link href="css/style.css" rel="stylesheet" media="all">
+<link href="css/theme.css?v=5" rel="stylesheet" media="all">
+<script src="js/theme-early.js?v=5"></script>
+<style id="site-mobile-menu-critical">
+@media (max-width:768px){
+  #site-primary-nav[hidden]{display:none!important}
+  html[data-mobile-menu-open] header.site-header--bar{z-index:10003!important;background:var(--site-surface)!important;border-bottom:1px solid var(--site-border)!important}
+  html.theme-dark[data-mobile-menu-open] header.site-header--bar{background:var(--site-bg)!important}
+  html[data-mobile-menu-open] #site-primary-nav>ul{flex:0 0 auto;margin:0;padding:.35rem 1.5rem .75rem;list-style:none!important;background:var(--site-surface);border-bottom:1px solid var(--site-border)}
+  html[data-mobile-menu-open] #site-primary-nav .site-nav-link{display:block;padding:.65rem .15rem;font-size:.9375rem;font-weight:500;color:var(--site-text)!important}
+  html[data-mobile-menu-open] #site-primary-nav::after{content:"";flex:1 1 auto;cursor:pointer}
+}
+</style>
+<script src="js/mobile-menu.js?v=5" defer></script>
+
 </head>
-<body>
+<body class="has-theme">
+<a class="site-skip" href="#main">本文へスキップ</a>
 <div id="container">
-  <header id="header">
-    <h1>Takuya Matsumoto / 松本 卓也</h1>
-  </header>
-  <div id="nav_frame">
-    <nav>
-      <ul id="nav1">
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="research.html">研究内容</a></li>
-        <li><a href="cv.html">経歴</a></li>
-        <li><a href="publications.html">研究業績</a></li>
-        <li><a href="access.html">連絡先</a></li>
-        <li><a href="review.html">書評</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="index-e.html">ENGLISH</a></li>
-      </ul>
-    </nav>
-  </div>
+  <header class="site-header site-header--bar">
+  <nav class="site-nav-shell" aria-label="サイト全体">
+    <div class="site-nav-top">
+      <a class="site-brand" href="index.html">松本 卓也</a>
+      <div class="site-nav-top__end">
+        <ul class="site-desktop-nav">
+        <li><a class="site-nav-link" href="index.html">ホーム</a></li>
+        <li><a class="site-nav-link" href="cv.html">経歴</a></li>
+        <li><a class="site-nav-link" href="research.html">研究内容</a></li>
+        <li><a class="site-nav-link" href="publications.html" aria-current="page">研究業績</a></li>
+        <li><a class="site-nav-link" href="review.html">書評</a></li>
+        <li><a class="site-nav-link" href="blog.html">ブログ</a></li>
+        <li><a class="site-nav-link" href="access.html">連絡先</a></li>
+        </ul>
+<ul class="site-iconbar" aria-label="プロフィール・検索">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
+        <button type="button" class="site-theme-btn" id="site-theme-toggle" aria-pressed="false" aria-label="ダークモードに切り替え">
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="moon"><use href="image/social-sprite.svg#i-moon"/></svg>
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="sun"><use href="image/social-sprite.svg#i-sun"/></svg>
+
+        </button>
+
+        <a class="site-lang" href="publications-e.html"><svg class="site-lang-ic" width="16" height="16" aria-hidden="true"><use href="image/social-sprite.svg#i-translate"/></svg> EN</a>
+        <button type="button" class="site-menu-btn" aria-controls="site-primary-nav" aria-expanded="false" aria-label="メニューを開く">
+          <svg class="site-menu-ic" width="24" height="24" aria-hidden="true"><use href="image/social-sprite.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
   <div id="main">
     <h1>研究業績</h1>
-    <h2>論文</h2>
-    <details class="year-block" open>
-      <summary class="year-summary">2026年</summary>
-      <ol>
-        <li>Coming Soon...</li>
-      </ol>
-    </details>
-    <h2>学会発表</h2>
-    <details class="year-block" open>
-      <summary class="year-summary">2026年</summary>
-      <ol>
-        <li>Coming Soon...</li>
-      </ol>
-    </details>
-    <details class="year-block" open>
-      <summary class="year-summary">2025年</summary>
-      <ol>
-        <li><a href="https://www.crc.u-tokyo.ac.jp/kenkyukoryu/r6/parts/2025abstract.pdf">フェリ磁性体GdCo<sub>2</sub>による磁気輸送特性及び元素置換効果に関する研究</a><br><b>松本卓也</b>,Hang Su,見波将,田中克大,Yangming Wang,中村紘人,浜根大輔,酒井明人,中辻知<br>第16回低温科学研究センター研究交流会(東京) Poster発表, 2025.02</li>
-        <li><a href="https://onsite.gakkai-web.net/jps/jps_search/2025au/data2/html/programps11.html">動的平均場理論を用いた内因性異常ホール効果に対する電子相関効果の定量解析</a><br><b>松本卓也</b>,是常隆<br>第80回日本物理学会年次大会(広島) Poster発表, 2025.09</li>
-        <li><a href="https://asymmetry.hiroshima-u.ac.jp/event/3193">DMFT study for electron correlation effects on topological transport properties</a><br><b>松本卓也</b>,是常隆<br>Workshop on theory of cross correlations, multipoles, and computational material design 2025 Winter(御殿場) Poster発表, 2025.12</li>
-      </ol>
-    </details>
-    <details class="year-block">
-      <summary class="year-summary">2024年</summary>
-      <ol>
-        <li><a href="https://onsite.gakkai-web.net/jps/jps_search/2024au/data2/html/program08.html">フェリ磁性体GdCo<sub>2</sub>の単結晶合成と磁気輸送特性について</a><br><b>松本卓也</b>,Hang Su,見波将,田中克大,Yangming Wang,中村紘人,浜根大輔,酒井明人,中辻知<br>第79回日本物理学会年次大会(札幌) 口頭発表 16pE306-10, 2024.09</li>
-        <li><a href="https://www.tsqs2024.org/program/Poster_presentation_list_Session2.pdf">Magneto transport properties of Ferri magnet GdCo<sub>2</sub></a><br><b>T. Matsumoto</b>, H. Nakamura, Y. Wang, H. Su, S. Minami, D. Hamane, A. Sakai and S. Nakatsuji<br>International Symposium on Quantum Electronics (TSQS 2024) Poster発表 U_0125, 2024.02</li>
-      </ol>
-    </details>
-    <details class="year-block">
-      <summary class="year-summary">2023年</summary>
-      <ol>
-        <li><a href="https://onsite.gakkai-web.net/jps/jps_search/2023au/data2/html/program08.html">フェリ磁性体GdCo<sub>2</sub>における磁気輸送特性</a><br><b>松本卓也</b>,中村紘人,見波将,Yangming Wang,浜根大輔,酒井明人,中辻知<br>第78回日本物理学会年次大会(仙台) 口頭発表 18aA401-2, 2023.09</li>
-      </ol>
-    </details>
+
+    <section id="papers" class="anchor-section" aria-labelledby="papers-heading">
+      <h2 id="papers-heading">論文</h2>
+      <details class="year-block" open>
+        <summary class="year-summary">2026年</summary>
+        <ol>
+          <li>Coming Soon...</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="presentations" class="anchor-section" aria-labelledby="pres-heading">
+      <h2 id="pres-heading">学会発表</h2>
+
+      <h3 id="oral" class="pres-head anchor-section">口頭発表</h3>
+      <details class="year-block" open>
+        <summary class="year-summary">2026年</summary>
+        <p class="noindent">Coming Soon...</p>
+      </details>
+      <details class="year-block">
+        <summary class="year-summary">2024年</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">フェリ磁性体GdCo<sub>2</sub>の単結晶合成と磁気輸送特性について</p>
+          <p class="pub-card__meta"><b>松本卓也</b>,Hang Su,見波将,田中克大,Yangming Wang,中村紘人,浜根大輔,酒井明人,中辻知</p>
+          <p class="pub-card__venue">第79回日本物理学会年次大会(札幌) 口頭発表 16pE306-10, 2024.09</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://onsite.gakkai-web.net/jps/jps_search/2024au/data2/html/program08.html" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+      <details class="year-block">
+        <summary class="year-summary">2023年</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">フェリ磁性体GdCo<sub>2</sub>における磁気輸送特性</p>
+          <p class="pub-card__meta"><b>松本卓也</b>,中村紘人,見波将,Yangming Wang,浜根大輔,酒井明人,中辻知</p>
+          <p class="pub-card__venue">第78回日本物理学会年次大会(仙台) 口頭発表 18aA401-2, 2023.09</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://onsite.gakkai-web.net/jps/jps_search/2023au/data2/html/program08.html" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+
+      <h3 id="poster" class="pres-head anchor-section">ポスター発表</h3>
+      <details class="year-block" open>
+        <summary class="year-summary">2026年</summary>
+        <p class="noindent">Coming Soon...</p>
+      </details>
+      <details class="year-block" open>
+        <summary class="year-summary">2025年</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">フェリ磁性体GdCo<sub>2</sub>による磁気輸送特性及び元素置換効果に関する研究</p>
+          <p class="pub-card__meta"><b>松本卓也</b>,Hang Su,見波将,田中克大,Yangming Wang,中村紘人,浜根大輔,酒井明人,中辻知</p>
+          <p class="pub-card__venue">第16回低温科学研究センター研究交流会(東京) Poster発表, 2025.02</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://www.crc.u-tokyo.ac.jp/kenkyukoryu/r6/parts/2025abstract.pdf" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+        <article class="pub-card">
+          <p class="pub-card__title">動的平均場理論を用いた内因性異常ホール効果に対する電子相関効果の定量解析</p>
+          <p class="pub-card__meta"><b>松本卓也</b>,是常隆</p>
+          <p class="pub-card__venue">第80回日本物理学会年次大会(広島) Poster発表, 2025.09</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://onsite.gakkai-web.net/jps/jps_search/2025au/data2/html/programps11.html" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+        <article class="pub-card">
+          <p class="pub-card__title">DMFT study for electron correlation effects on topological transport properties</p>
+          <p class="pub-card__meta"><b>松本卓也</b>,是常隆</p>
+          <p class="pub-card__venue">Workshop on theory of cross correlations, multipoles, and computational material design 2025 Winter(御殿場) Poster発表, 2025.12</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://asymmetry.hiroshima-u.ac.jp/event/3193" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+      <details class="year-block">
+        <summary class="year-summary">2024年</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">Magneto transport properties of Ferri magnet GdCo<sub>2</sub></p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, H. Nakamura, Y. Wang, H. Su, S. Minami, D. Hamane, A. Sakai and S. Nakatsuji</p>
+          <p class="pub-card__venue">International Symposium on Quantum Electronics (TSQS 2024) Poster発表 U_0125, 2024.02</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://www.tsqs2024.org/program/Poster_presentation_list_Session2.pdf" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+    </section>
   </div>
 </div>
-<footer>
-  <div id="footer_color">
-    <div id="copy">Copyright &copy; Cis-trans, Inc. All rights reserved.</div>
+
+<script src="js/site.js?v=4" defer></script>
+
+<footer class="site-footer site-footer--bar">
+  <div class="site-footer-inner">
+    <p class="site-footer-copy">© <span id="y"></span> 松本 卓也. All rights reserved.</p>
+    <ul class="site-iconbar site-iconbar--footer" aria-label="プロフィール・検索">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
   </div>
 </footer>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+<div id="site-primary-nav" class="site-mobile-nav" hidden>
+      <ul>
+        <li><a class="site-nav-link" href="index.html">ホーム</a></li>
+        <li><a class="site-nav-link" href="cv.html">経歴</a></li>
+        <li><a class="site-nav-link" href="research.html">研究内容</a></li>
+        <li><a class="site-nav-link" href="publications.html" aria-current="page">研究業績</a></li>
+        <li><a class="site-nav-link" href="review.html">書評</a></li>
+        <li><a class="site-nav-link" href="blog.html">ブログ</a></li>
+        <li><a class="site-nav-link" href="access.html">連絡先</a></li>
+      </ul>
+    </div>
 </body>
 </html>

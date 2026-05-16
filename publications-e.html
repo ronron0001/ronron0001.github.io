@@ -3,75 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACHIEVEMENTS | Takuya Matsumoto / 松本 卓也</title>
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/IE9.js"></script>
-<![endif]-->
+<title>Publications | Takuya Matsumoto / 松本 卓也</title>
 <link href="css/style.css" rel="stylesheet" media="all">
+<link href="css/theme.css?v=5" rel="stylesheet" media="all">
+<script src="js/theme-early.js?v=5"></script>
+<style id="site-mobile-menu-critical">
+@media (max-width:768px){
+  #site-primary-nav[hidden]{display:none!important}
+  html[data-mobile-menu-open] header.site-header--bar{z-index:10003!important;background:var(--site-surface)!important;border-bottom:1px solid var(--site-border)!important}
+  html.theme-dark[data-mobile-menu-open] header.site-header--bar{background:var(--site-bg)!important}
+  html[data-mobile-menu-open] #site-primary-nav>ul{flex:0 0 auto;margin:0;padding:.35rem 1.5rem .75rem;list-style:none!important;background:var(--site-surface);border-bottom:1px solid var(--site-border)}
+  html[data-mobile-menu-open] #site-primary-nav .site-nav-link{display:block;padding:.65rem .15rem;font-size:.9375rem;font-weight:500;color:var(--site-text)!important}
+  html[data-mobile-menu-open] #site-primary-nav::after{content:"";flex:1 1 auto;cursor:pointer}
+}
+</style>
+<script src="js/mobile-menu.js?v=5" defer></script>
+
 </head>
-<body>
+<body class="has-theme">
+<a class="site-skip" href="#main">Skip to content</a>
 <div id="container">
-  <header id="header">
-    <h1>Takuya Matsumoto / 松本 卓也</h1>
-  </header>
-  <div id="nav_frame">
-    <nav>
-      <ul id="nav1">
-        <li><a href="index-e.html">HOME</a></li>
-        <li><a href="research-e.html">RESEARCH</a></li>
-        <li><a href="cv-e.html">CV</a></li>
-        <li><a href="publications-e.html">ACHIEVEMENTS</a></li>
-        <li><a href="access-e.html">CONTACT</a></li>
-        <li><a href="review-e.html">BOOK REVIEW</a></li>
-        <li><a href="blog-e.html">BLOG</a></li>
-        <li><a href="index.html">JAPANESE</a></li>
-      </ul>
-    </nav>
-  </div>
+  <header class="site-header site-header--bar">
+  <nav class="site-nav-shell" aria-label="Main">
+    <div class="site-nav-top">
+      <a class="site-brand" href="index-e.html">Takuya Matsumoto</a>
+      <div class="site-nav-top__end">
+        <ul class="site-desktop-nav">
+        <li><a class="site-nav-link" href="index-e.html">Home</a></li>
+        <li><a class="site-nav-link" href="cv-e.html">CV</a></li>
+        <li><a class="site-nav-link" href="research-e.html">Research</a></li>
+        <li><a class="site-nav-link" href="publications-e.html" aria-current="page">Publications</a></li>
+        <li><a class="site-nav-link" href="review-e.html">Reviews</a></li>
+        <li><a class="site-nav-link" href="blog-e.html">Blog</a></li>
+        <li><a class="site-nav-link" href="access-e.html">Contact</a></li>
+        </ul>
+<ul class="site-iconbar" aria-label="Profiles & search">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
+        <button type="button" class="site-theme-btn" id="site-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="moon"><use href="image/social-sprite.svg#i-moon"/></svg>
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="sun"><use href="image/social-sprite.svg#i-sun"/></svg>
+
+        </button>
+
+        <a class="site-lang" href="publications.html"><svg class="site-lang-ic" width="16" height="16" aria-hidden="true"><use href="image/social-sprite.svg#i-translate"/></svg> JP</a>
+        <button type="button" class="site-menu-btn" aria-controls="site-primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="site-menu-ic" width="24" height="24" aria-hidden="true"><use href="image/social-sprite.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
   <div id="main">
-    <h1>RESEARCH ACHIEVEMENTS</h1>
-    <h2>PUBLICATIONS</h2>
-    <details class="year-block" open>
-      <summary class="year-summary">2026</summary>
-      <ol>
-        <li>Comming Soon...</li>
-      </ol>
-    </details>
-    <h2>PRESENTATION</h2>
-    <details class="year-block" open>
-      <summary class="year-summary">2026</summary>
-      <ol>
-        <li>Comming Soon...</li>
-      </ol>
-    </details>
-    <details class="year-block" open>
-      <summary class="year-summary">2025</summary>
-      <ol>
-        <li><a href="https://www.crc.u-tokyo.ac.jp/kenkyukoryu/r6/parts/2025abstract.pdf">The study of magneto transport properties and elemental substitution effect using ferrimagnet GdCo<sub>2</sub></a><br><b>T. Matsumoto</b>, H. Su, S. Minami, K. Tanaka, Y. Wang, H. Nakamura, D. Nishio-Hamane, A. Sakai, S. Nakatsuji<br>The 16th Annual research meeting, Cryogenic research center, Tokyo, Japan, Poster presentation, 2025.02</li>
-        <li><a href="https://onsite.gakkai-web.net/jps/jps_e/2025aue/data/html/programps11.html">Quantitative analysis of electron correlation effects on the intrinsic anomalous Hall effect using Dynamical Mean-Field Theory</a><br><b>T. Matsumoto</b>, T. Koretsune<br>The Physical Society of Japan 2025 Annual Meeting, Hiroshima, Japan, Poster presentation, 2025.09</li>
-        <li><a href="https://asymmetry.hiroshima-u.ac.jp/event/3193">DMFT study for electron correlation effects on topological transport properties</a><br><b>T. Matsumoto</b>,T. Koretsune<br>Workshop on theory of cross correlations, multipoles, and computational material design 2025 Winter, Gotennba, Japan, Poster presentation, 2025.12</li>
-      </ol>
-    </details>
-    <details class="year-block">
-      <summary class="year-summary">2024</summary>
-      <ol>
-        <li><a href="https://onsite.gakkai-web.net/jps/jps_search/2024au/data2/html/program08.html">Single crystal growth and magneto transport properties of Ferri magnet GdCo<sub>2</sub></a><br><b>T. Matsumoto</b>, H. Su, S. Minami, K. Tanaka, Y. Wang, H. Nakamura, D. Nishio-Hamane, A. Sakai, S. Nakatsuji<br>The Physical Society of Japan 2024 Annual Meeting, Sapporo, Japan, Oral presentation, 16pE306-10, 2024.09</li>
-        <li><a href="https://www.tsqs2024.org/program/Poster_presentation_list_Session2.pdf">Magneto transport properties of Ferri magnet GdCo<sub>2</sub></a><br><b>T. Matsumoto</b>, H. Nakamura, Y. Wang, H. Su, S. Minami, D. Nishio-Hamane, A. Sakai and S. Nakatsuji<br>International Symposium on Quantum Electronics (TSQS 2024), Tokyo, Japan, Posterpresentation, U_0125, 2024.02</li>
-      </ol>
-    </details>
-    <details class="year-block">
-      <summary class="year-summary">2023</summary>
-      <ol>
-        <li><a href="https://onsite.gakkai-web.net/jps/jps_search/2023au/data2/html/program08.html">Magneto transport properties of Ferri magnet GdCo<sub>2</sub></a><br><b>T. Matsumoto</b>, H. Nakamura, Y. Wang, S. Minami, D. Nishio-Hamane, A. Sakai and S. Nakatsuji<br>The Physical Society of Japan 2023 Annual Meeting, Sendai, Japan, Oral presentation, 18aA401-2, 2023.09</li>
-      </ol>
-    </details>
+    <h1>Publications</h1>
+
+    <section id="papers" class="anchor-section" aria-labelledby="papers-heading">
+      <h2 id="papers-heading">Papers</h2>
+      <details class="year-block" open>
+        <summary class="year-summary">2026</summary>
+        <ol>
+          <li>Coming soon...</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="presentations" class="anchor-section" aria-labelledby="pres-heading">
+      <h2 id="pres-heading">Talks</h2>
+
+      <h3 id="oral" class="pres-head anchor-section">Oral</h3>
+      <details class="year-block" open>
+        <summary class="year-summary">2026</summary>
+        <p class="noindent">Coming soon...</p>
+      </details>
+      <details class="year-block">
+        <summary class="year-summary">2024</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">Single crystal growth and magneto transport properties of Ferri magnet GdCo<sub>2</sub></p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, H. Su, S. Minami, K. Tanaka, Y. Wang, H. Nakamura, D. Nishio-Hamane, A. Sakai, S. Nakatsuji</p>
+          <p class="pub-card__venue">The Physical Society of Japan 2024 Annual Meeting, Sapporo, Japan, Oral, 16pE306-10, 2024.09</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://onsite.gakkai-web.net/jps/jps_search/2024au/data2/html/program08.html" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+      <details class="year-block">
+        <summary class="year-summary">2023</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">Magneto transport properties of Ferri magnet GdCo<sub>2</sub></p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, H. Nakamura, Y. Wang, S. Minami, D. Nishio-Hamane, A. Sakai and S. Nakatsuji</p>
+          <p class="pub-card__venue">The Physical Society of Japan 2023 Annual Meeting, Sendai, Japan, Oral, 18aA401-2, 2023.09</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://onsite.gakkai-web.net/jps/jps_search/2023au/data2/html/program08.html" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+
+      <h3 id="poster" class="pres-head anchor-section">Posters</h3>
+      <details class="year-block" open>
+        <summary class="year-summary">2026</summary>
+        <p class="noindent">Coming soon...</p>
+      </details>
+      <details class="year-block" open>
+        <summary class="year-summary">2025</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">The study of magneto transport properties and elemental substitution effect using ferrimagnet GdCo<sub>2</sub></p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, H. Su, S. Minami, K. Tanaka, Y. Wang, H. Nakamura, D. Nishio-Hamane, A. Sakai, S. Nakatsuji</p>
+          <p class="pub-card__venue">The 16th Annual research meeting, Cryogenic research center, Tokyo, Japan, Poster, 2025.02</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://www.crc.u-tokyo.ac.jp/kenkyukoryu/r6/parts/2025abstract.pdf" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+        <article class="pub-card">
+          <p class="pub-card__title">Quantitative analysis of electron correlation effects on the intrinsic anomalous Hall effect using Dynamical Mean-Field Theory</p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, T. Koretsune</p>
+          <p class="pub-card__venue">The Physical Society of Japan 2025 Annual Meeting, Hiroshima, Japan, Poster, 2025.09</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://onsite.gakkai-web.net/jps/jps_e/2025aue/data/html/programps11.html" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+        <article class="pub-card">
+          <p class="pub-card__title">DMFT study for electron correlation effects on topological transport properties</p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, T. Koretsune</p>
+          <p class="pub-card__venue">Workshop on theory of cross correlations, multipoles, and computational material design 2025 Winter, Gotennba, Japan, Poster, 2025.12</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://asymmetry.hiroshima-u.ac.jp/event/3193" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+      <details class="year-block">
+        <summary class="year-summary">2024</summary>
+        <article class="pub-card">
+          <p class="pub-card__title">Magneto transport properties of Ferri magnet GdCo<sub>2</sub></p>
+          <p class="pub-card__meta"><b>T. Matsumoto</b>, H. Nakamura, Y. Wang, H. Su, S. Minami, D. Nishio-Hamane, A. Sakai and S. Nakatsuji</p>
+          <p class="pub-card__venue">International Symposium on Quantum Electronics (TSQS 2024), Tokyo, Japan, Poster, U_0125, 2024.02</p>
+          <p class="pub-card__actions"><a class="btn-link" href="https://www.tsqs2024.org/program/Poster_presentation_list_Session2.pdf" target="_blank" rel="noopener noreferrer">Link</a></p>
+        </article>
+      </details>
+    </section>
   </div>
 </div>
-<footer>
-  <div id="footer_color">
-    <div id="copy">Copyright &copy; Cis-trans, Inc. All rights reserved.</div>
+
+<script src="js/site.js?v=4" defer></script>
+
+<footer class="site-footer site-footer--bar">
+  <div class="site-footer-inner">
+    <p class="site-footer-copy">© <span id="y"></span> Takuya Matsumoto. All rights reserved.</p>
+    <ul class="site-iconbar site-iconbar--footer" aria-label="Profiles & search">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
   </div>
 </footer>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+<div id="site-primary-nav" class="site-mobile-nav" hidden>
+      <ul>
+        <li><a class="site-nav-link" href="index-e.html">Home</a></li>
+        <li><a class="site-nav-link" href="cv-e.html">CV</a></li>
+        <li><a class="site-nav-link" href="research-e.html">Research</a></li>
+        <li><a class="site-nav-link" href="publications-e.html" aria-current="page">Publications</a></li>
+        <li><a class="site-nav-link" href="review-e.html">Reviews</a></li>
+        <li><a class="site-nav-link" href="blog-e.html">Blog</a></li>
+        <li><a class="site-nav-link" href="access-e.html">Contact</a></li>
+      </ul>
+    </div>
 </body>
 </html>

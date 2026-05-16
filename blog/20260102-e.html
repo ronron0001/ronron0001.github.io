@@ -3,47 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog | Takuya Matsumoto / 松本 卓也</title>
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/IE9.js"></script>
-<![endif]-->
+<title>Looking back on last year and New Year's resolutions | Blog | Takuya Matsumoto / 松本 卓也</title>
 <link href="../css/style.css" rel="stylesheet" media="all">
+<link href="../css/theme.css?v=5" rel="stylesheet" media="all">
+<script src="../js/theme-early.js?v=5"></script>
+<style id="site-mobile-menu-critical">
+@media (max-width:768px){
+  #site-primary-nav[hidden]{display:none!important}
+  html[data-mobile-menu-open] header.site-header--bar{z-index:10003!important;background:var(--site-surface)!important;border-bottom:1px solid var(--site-border)!important}
+  html.theme-dark[data-mobile-menu-open] header.site-header--bar{background:var(--site-bg)!important}
+  html[data-mobile-menu-open] #site-primary-nav>ul{flex:0 0 auto;margin:0;padding:.35rem 1.5rem .75rem;list-style:none!important;background:var(--site-surface);border-bottom:1px solid var(--site-border)}
+  html[data-mobile-menu-open] #site-primary-nav .site-nav-link{display:block;padding:.65rem .15rem;font-size:.9375rem;font-weight:500;color:var(--site-text)!important}
+  html[data-mobile-menu-open] #site-primary-nav::after{content:"";flex:1 1 auto;cursor:pointer}
+}
+</style>
+<script src="../js/mobile-menu.js?v=5" defer></script>
+
 </head>
-<body>
+<body class="has-theme">
+<a class="site-skip" href="#main">Skip to content</a>
 <div id="container">
-  <header id="header">
-    <h1>Takuya Matsumoto / 松本 卓也</h1>
-  </header>
-  <div id="nav_frame">
-    <nav>
-      <ul id="nav1">
-        <li><a href="../index-e.html">HOME</a></li>
-        <li><a href="../research-e.html">RESEARCH</a></li>
-        <li><a href="../cv-e.html">CV</a></li>
-        <li><a href="../publications-e.html">ACHIEVEMENTS</a></li>
-        <li><a href="../access-e.html">CONTACT</a></li>
-        <li><a href="../review-e.html">BOOK REVIEW</a></li>
-        <li><a href="../blog-e.html">BLOG</a></li>
-        <li><a href="../index.html">JAPANESE</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div id="main">
-    <h1>Blog</h1>
-    <h2><a href="20260102-e.html">Looking back on last year and New Year's resolutions</a> (2026.01.02)</h2>
+  <header class="site-header site-header--bar">
+  <nav class="site-nav-shell" aria-label="Main">
+    <div class="site-nav-top">
+      <a class="site-brand" href="../index-e.html">Takuya Matsumoto</a>
+      <div class="site-nav-top__end">
+        <ul class="site-desktop-nav">
+        <li><a class="site-nav-link" href="../index-e.html">Home</a></li>
+        <li><a class="site-nav-link" href="../cv-e.html">CV</a></li>
+        <li><a class="site-nav-link" href="../research-e.html">Research</a></li>
+        <li><a class="site-nav-link" href="../publications-e.html">Publications</a></li>
+        <li><a class="site-nav-link" href="../review-e.html">Reviews</a></li>
+        <li><a class="site-nav-link" href="../blog-e.html" aria-current="page">Blog</a></li>
+        <li><a class="site-nav-link" href="../access-e.html">Contact</a></li>
+        </ul>
+<ul class="site-iconbar" aria-label="Profiles & search">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
+        <button type="button" class="site-theme-btn" id="site-theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="moon"><use href="../image/social-sprite.svg#i-moon"/></svg>
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="sun"><use href="../image/social-sprite.svg#i-sun"/></svg>
+
+        </button>
+
+        <a class="site-lang" href="../blog.html"><svg class="site-lang-ic" width="16" height="16" aria-hidden="true"><use href="../image/social-sprite.svg#i-translate"/></svg> JP</a>
+        <button type="button" class="site-menu-btn" aria-controls="site-primary-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="site-menu-ic" width="24" height="24" aria-hidden="true"><use href="../image/social-sprite.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+  <article id="main" class="blog-post">
+    <p class="blog-back"><a href="../blog-e.html">← Blog</a></p>
+    <h1>Looking back on last year and New Year's resolutions</h1>
+    <p class="blog-meta">2026.01.02</p>
     <figure class="fr"><img src="../image/アシンメトリ.png" width="200" height="100" alt="">
       <figcaption>Asymmetry Workshop Last Day morning</figcaption>
     </figure>
     <p>2025 is a year filled with new challenges in a new environment and encounters with new colleagues. I spent much of it simply trying to adapt. As I transitioned from experimental condensed matter physics to condensed matter theory, I occasionally found myself puzzled by differences in research styles and approaches. Nevertheless, I am deeply grateful to N., a third-year doctoral student whose research interests were close to mine, for generously discussing research issues with me and providing invaluable support throughout the year. I am also sincerely thankful to my supervisor, Professor Koretsune, who kindly accepted my many requests and enabled me to participate in various meetings and intensive courses. Thanks to this support, the year turned out to be extremely fulfilling.</p>
     <p> Here, I would like to briefly look back on the events of the year. The first academic event was the Annual Meeting of the Physical Society of Japan, held in September at Hiroshima University. It was my very first poster presentation at a JPS meeting, so I was understandably nervous. A particularly memorable incident occurred on the morning of the poster session, when my poster — still inside its case — was stolen from the hotel (dormitory-style rooms). During the lunch break that day, I rushed to a convenience store, printed the poster in several A3 sheets, and somehow managed to assemble it with scissors and glue. This was an unforgettable experience. In October, I participated in the annual Imoni (taro stew) gathering at the condensed matter theory group of Tohoku University. I had heard from SSMT, a second-year doctoral student, that this event is “delta-function-like enjoyable” within the doctoral program, and I had been looking forward to it; it certainly lived up to my expectations — perhaps more like a Lorentzian. In December, I attended the Asymmetry Workshop held in Gotemba. It was highly informative, providing insights into the latest research trends on multipole physics. I was also very pleased that my poster presentation attracted strong interest from Professor J.H. from O Univ. and a professor NMR from T Univ.</p>
     <p> Although the year was highly productive and fulfilling, I have yet to publish any papers. In 2026, I aim to complete and submit solid academic papers and to determine a destination for my GPSPIN overseas research program — ideally, I hope to already be abroad. With the hope that the coming year will be a good one for everyone, I would like to conclude this essay.</p>
-  </div>
+  </article>
 </div>
-<footer>
-  <div id="footer_color">
-    <div id="copy">Copyright &copy; Cis-trans, Inc. All rights reserved.</div>
+<script src="../js/site.js?v=4" defer></script>
+<footer class="site-footer site-footer--bar">
+  <div class="site-footer-inner">
+    <p class="site-footer-copy">© <span id="y"></span> Takuya Matsumoto. All rights reserved.</p>
+    <ul class="site-iconbar site-iconbar--footer" aria-label="Profiles & search">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
   </div>
 </footer>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+<div id="site-primary-nav" class="site-mobile-nav" hidden>
+      <ul>
+        <li><a class="site-nav-link" href="../index-e.html">Home</a></li>
+        <li><a class="site-nav-link" href="../cv-e.html">CV</a></li>
+        <li><a class="site-nav-link" href="../research-e.html">Research</a></li>
+        <li><a class="site-nav-link" href="../publications-e.html">Publications</a></li>
+        <li><a class="site-nav-link" href="../review-e.html">Reviews</a></li>
+        <li><a class="site-nav-link" href="../blog-e.html" aria-current="page">Blog</a></li>
+        <li><a class="site-nav-link" href="../access-e.html">Contact</a></li>
+      </ul>
+    </div>
 </body>
 </html>

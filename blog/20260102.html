@@ -3,47 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog | Takuya Matsumoto / 松本 卓也</title>
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/IE9.js"></script>
-<![endif]-->
+<title>去年の振り返りと新年の抱負 | Blog | Takuya Matsumoto / 松本 卓也</title>
 <link href="../css/style.css" rel="stylesheet" media="all">
+<link href="../css/theme.css?v=5" rel="stylesheet" media="all">
+<script src="../js/theme-early.js?v=5"></script>
+<style id="site-mobile-menu-critical">
+@media (max-width:768px){
+  #site-primary-nav[hidden]{display:none!important}
+  html[data-mobile-menu-open] header.site-header--bar{z-index:10003!important;background:var(--site-surface)!important;border-bottom:1px solid var(--site-border)!important}
+  html.theme-dark[data-mobile-menu-open] header.site-header--bar{background:var(--site-bg)!important}
+  html[data-mobile-menu-open] #site-primary-nav>ul{flex:0 0 auto;margin:0;padding:.35rem 1.5rem .75rem;list-style:none!important;background:var(--site-surface);border-bottom:1px solid var(--site-border)}
+  html[data-mobile-menu-open] #site-primary-nav .site-nav-link{display:block;padding:.65rem .15rem;font-size:.9375rem;font-weight:500;color:var(--site-text)!important}
+  html[data-mobile-menu-open] #site-primary-nav::after{content:"";flex:1 1 auto;cursor:pointer}
+}
+</style>
+<script src="../js/mobile-menu.js?v=5" defer></script>
+
 </head>
-<body>
+<body class="has-theme">
+<a class="site-skip" href="#main">本文へスキップ</a>
 <div id="container">
-  <header id="header">
-    <h1>Takuya Matsumoto / 松本 卓也</h1>
-  </header>
-  <div id="nav_frame">
-    <nav>
-      <ul id="nav1">
-        <li><a href="../index.html">ホーム</a></li>
-        <li><a href="../esearch.html">研究内容</a></li>
-        <li><a href="../cv.html">経歴</a></li>
-        <li><a href="../publications.html">研究業績</a></li>
-        <li><a href="../access.html">連絡先</a></li>
-        <li><a href="../review.html">書評</a></li>
-        <li><a href="../blog.html">Blog</a></li>
-        <li><a href="../index-e.html">ENGLISH</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div id="main">
-    <h1>Blog</h1>
-    <h2><a href="20260102.html">去年の振り返りと新年の抱負</a> (2026.01.02)</h2>
+  <header class="site-header site-header--bar">
+  <nav class="site-nav-shell" aria-label="サイト全体">
+    <div class="site-nav-top">
+      <a class="site-brand" href="../index.html">松本 卓也</a>
+      <div class="site-nav-top__end">
+        <ul class="site-desktop-nav">
+        <li><a class="site-nav-link" href="../index.html">ホーム</a></li>
+        <li><a class="site-nav-link" href="../cv.html">経歴</a></li>
+        <li><a class="site-nav-link" href="../research.html">研究内容</a></li>
+        <li><a class="site-nav-link" href="../publications.html">研究業績</a></li>
+        <li><a class="site-nav-link" href="../review.html">書評</a></li>
+        <li><a class="site-nav-link" href="../blog.html" aria-current="page">ブログ</a></li>
+        <li><a class="site-nav-link" href="../access.html">連絡先</a></li>
+        </ul>
+<ul class="site-iconbar" aria-label="プロフィール・検索">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
+        <button type="button" class="site-theme-btn" id="site-theme-toggle" aria-pressed="false" aria-label="ダークモードに切り替え">
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="moon"><use href="../image/social-sprite.svg#i-moon"/></svg>
+
+          <svg class="site-theme-btn-ic" width="20" height="20" aria-hidden="true" data-theme-icon="sun"><use href="../image/social-sprite.svg#i-sun"/></svg>
+
+        </button>
+
+        <a class="site-lang" href="../blog-e.html"><svg class="site-lang-ic" width="16" height="16" aria-hidden="true"><use href="../image/social-sprite.svg#i-translate"/></svg> EN</a>
+        <button type="button" class="site-menu-btn" aria-controls="site-primary-nav" aria-expanded="false" aria-label="メニューを開く">
+          <svg class="site-menu-ic" width="24" height="24" aria-hidden="true"><use href="../image/social-sprite.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+  <article id="main" class="blog-post">
+    <p class="blog-back"><a href="../blog.html">← ブログ一覧</a></p>
+    <h1>去年の振り返りと新年の抱負</h1>
+    <p class="blog-meta">2026.01.02</p>
     <figure class="fr"><img src="../image/アシンメトリ.png" width="200" height="100" alt="">
       <figcaption>アシンメトリー Workshop 最終日の朝</figcaption>
     </figure>
     <p>2025年は、激動の一年間であった。新天地での新たな挑戦と新たな仲間との出会いがあり、慣れるのに必死であった一年間であったとも言えよう。物性実験から物性理論への転向であったことからも研究の進め方の違いに多少戸惑った部分もあった。しかしながら研究テーマの近かったD3のN氏には研究の相談に色々乗っていただき、研究を進める上で大変お世話になった。指導教官の是常先生には大変お世話になり、小生の数多くの要望を快く承諾していただき様々な会議、集中講義等に参加することができ、非常に充実した一年となった。ここに感謝の意を表したい。</p>
     <p> ここで、簡単に一年間のイベントを振り返っておこう。最初の学術イベントは、9月に広島大学で開催された日本物理学会であった。今回は、人生で初めてのポスター発表in日本物理学会だったので、多少緊張した。特筆すべき事象として、ポスター発表当日の朝にホテル（ドミトリー形式）でポスターがケースごと盗難されたことが挙げられる。当日のお昼休憩にコンビニに駆け込み、A3サイズでポスターを分けてプリントし、ハサミとノリで切り貼りしてなんとかその場を凌いだのはいい思い出である。10月には東北大物性理論研究室で毎年恒例の芋煮会に参加した。D2のSSMT氏から、このイベントは博士課程の中でデルタ関数的に楽しいと聞いていたこともあって個人的に楽しみにしていたが、期待通り大変楽しかった（ローレンツ関数くらいであったと思おうが笑）。12月にはアシンメトリー Workshop （御殿場）に参加した。多極子についての最新の研究動向を知ることができ非常に有意義であった。また自身のポスター発表では、O大のJH先生、T大のNMR先生に非常に興味を持っていただけて嬉しかった。</p>
     <p> このように非常に充実した一年であったが、未だ出版論文数はゼロなのが現状である。2026年は、学術論文をしっかりと完成させ、GPSPINの留学先を決めれるようにしたい（あわよくば留学できていることを願う）。皆さんもいい一年になることを願って、結びの言葉とさせていただこう。</p>
-  </div>
+  </article>
 </div>
-<footer>
-  <div id="footer_color">
-    <div id="copy">Copyright &copy; Cis-trans, Inc. All rights reserved.</div>
+<script src="../js/site.js?v=4" defer></script>
+<footer class="site-footer site-footer--bar">
+  <div class="site-footer-inner">
+    <p class="site-footer-copy">© <span id="y"></span> 松本 卓也. All rights reserved.</p>
+    <ul class="site-iconbar site-iconbar--footer" aria-label="プロフィール・検索">
+  <li><a class="site-iconlink" href="https://github.com/ronron0001" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-github"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://scholar.google.com/citations?user=placeholder" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-scholar"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-orcid"/></svg></a></li>
+  <li><a class="site-iconlink" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" aria-label="arXiv"><svg class="site-icon-svg" width="20" height="20" aria-hidden="true"><use href="../image/social-sprite.svg#i-arxiv"/></svg></a></li>
+</ul>
   </div>
 </footer>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+<div id="site-primary-nav" class="site-mobile-nav" hidden>
+      <ul>
+        <li><a class="site-nav-link" href="../index.html">ホーム</a></li>
+        <li><a class="site-nav-link" href="../cv.html">経歴</a></li>
+        <li><a class="site-nav-link" href="../research.html">研究内容</a></li>
+        <li><a class="site-nav-link" href="../publications.html">研究業績</a></li>
+        <li><a class="site-nav-link" href="../review.html">書評</a></li>
+        <li><a class="site-nav-link" href="../blog.html" aria-current="page">ブログ</a></li>
+        <li><a class="site-nav-link" href="../access.html">連絡先</a></li>
+      </ul>
+    </div>
 </body>
 </html>
