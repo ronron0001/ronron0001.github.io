@@ -1,0 +1,17 @@
+Noto Sans JP — SIL Open Font License 1.1 (see OFL.txt)
+https://github.com/google/fonts/tree/main/ofl/notosansjp
+
+NotoSansJP-Regular.ttf is a static weight-400 instance of NotoSansJP[wght].ttf
+from Google Fonts, generated with fontTools.varLib.instancer. All source
+characters are retained, so future Japanese CV edits need no font rebuild.
+The PDF generator embeds the full font for compatibility with macOS Preview
+and other PDF viewers. Fontkit's subsets can lose glyphs in CoreText.
+
+Source retrieved 2026-11-26:
+https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf
+
+Regenerate from that source using Python/fontTools:
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+font = TTFont('NotoSansJP[wght].ttf')
+instantiateVariableFont(font, {'wght': 400}, inplace=True).save('NotoSansJP-Regular.ttf')

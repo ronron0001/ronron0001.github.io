@@ -118,10 +118,79 @@
     numberFromBottom(cardsAfterHeading("poster"));
   }
 
+  function initPublicationSort() {
+    var select = document.getElementById("publication-sort");
+    if (!select) return;
+
+    // Dates live alongside the visible content in semantic <time> elements.
+    // Accept the existing written date as a fallback for newly added entries.
+    function dateKey(el) {
+      var time = el.querySelector("time[datetime]");
+      var source = time ? time.getAttribute("datetime") :
+        (el.querySelector(".pub-card__venue") || el).textContent;
+      var dates = source.match(/\b\d{4}(?:[-./]\d{1,2}){0,2}\b/g);
+      if (!dates) return null;
+      var parts = dates[time ? 0 : dates.length - 1].split(/[-./]/).map(Number);
+      return parts[0] * 10000 + (parts[1] || 1) * 100 + (parts[2] || 1);
+    }
+
+    function sortSiblings(nodes, direction) {
+      if (nodes.length < 2) return;
+      var parent = nodes[0].parentNode;
+      var end = nodes[nodes.length - 1].nextSibling;
+      nodes.sort(function (a, b) {
+        var first = dateKey(a), second = dateKey(b);
+        // Undated entries stay at the end in either direction.
+        if (first === null || second === null) return first === second ? 0 : first === null ? 1 : -1;
+        return direction * (first - second);
+      }).forEach(function (node) { parent.insertBefore(node, end); });
+    }
+
+    function sortPublications() {
+      var direction = select.value === "asc" ? 1 : -1;
+      ["papers-heading", "oral", "poster"].forEach(function (id) {
+        var heading = document.getElementById(id);
+        if (!heading) return;
+        var years = [], el = heading.nextElementSibling;
+        while (el && !/^H[23]$/.test(el.tagName)) {
+          if (el.matches("details.year-block")) {
+            years.push(el);
+            sortSiblings(Array.from(el.querySelectorAll(":scope > article.pub-card")), direction);
+            el.querySelectorAll(":scope > ol, :scope > ul").forEach(function (list) {
+              sortSiblings(Array.from(list.children), direction);
+            });
+          }
+          el = el.nextElementSibling;
+        }
+        sortSiblings(years, direction);
+      });
+    }
+
+    select.value = "desc";
+    sortPublications();
+    select.addEventListener("change", sortPublications);
+    select.closest(".publication-tools").hidden = false;
+  }
+
   function init() {
     bindThemeToggle();
     injectThemeToggle();
+    initPublicationSort();
+    // Assign reference numbers once, after the initial chronological sort.
+    // Later sorting moves the original nodes, preserving numbers and open state.
     initPubNumbering();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    });
   }
 
   if (document.readyState === "loading") {
