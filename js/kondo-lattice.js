@@ -11,6 +11,36 @@
   let renderer, renderScene, resizeScene;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused=false, visible=true, frame=0, last=0, time=10;
+
+  function journeyPosition(t) {
+    return [2.5*Math.sin(t*.28)+1.6*Math.sin(t*.51+.9),.95+.06*Math.sin(t*.82),-t*.95+1.3*Math.sin(t*.23)];
+  }
+
+  // Occasional encounters, shared by both renderers. Each electron travels in
+  // world space in the opposite direction, passing alternately on either side.
+  // Fixed encounter times keep motion continuous through pauses and GPU loss.
+  function passingElectrons(t) {
+    const focus=journeyPosition(t),encounters=[];
+    const cycle=Math.floor((t-16)/13);
+    const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+    for(let id=Math.max(0,cycle-1);id<=cycle+1;id++) {
+      const crossingTime=16+id*13+1.5*Math.sin(id*1.73),age=t-crossingTime;
+      if(age < -8 || age > 3.8) continue;
+      const crossing=journeyPosition(crossingTime),side=id%2===0?1:-1;
+      const offset=side*(1.5+.2*Math.sin(id*2.17));
+      const points=Array.from({length:20},(_,i)=>{
+        const a=age-i*.045;
+        return [
+          crossing[0]+offset+.25*Math.sin(a*.65+id)-focus[0],
+          crossing[1]+.08*Math.sin(a*.55+id*.7)-focus[1],
+          crossing[2]+a*2.8-focus[2]
+        ];
+      });
+      encounters.push({id,points,opacity:smooth((age+8)/1.2)*smooth((3.8-age)/1.1)});
+    }
+    return encounters;
+  }
+
   try {
     const THREE = await import('./vendor/three.module.min.js');
     renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'low-power'});
@@ -74,6 +104,7 @@
     // One focal electron stays at the origin of a moving reference frame.
     // The camera follows it exactly, so it always projects to the screen center.
     const electron=new THREE.Mesh(new THREE.SphereGeometry(.21,20,14),new THREE.MeshPhongMaterial({color:0x36bd7c,emissive:0x116c3d,specular:0xd9ffeb,shininess:85}));
+    electron.name='focal-electron';
     const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowMap,transparent:true,opacity:.52,depthWrite:false,blending:THREE.AdditiveBlending}));
     glow.scale.set(1.35,1.35,1);electron.add(glow);scene.add(electron);
     const trailCount=90;
@@ -84,11 +115,27 @@
     trailGeometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
     const trail=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));
     trail.frustumCulled=false;scene.add(trail);
+    // Reuse two small meshes: encounter windows can overlap at most twice.
+    const passing=Array.from({length:2},(_,index)=>{
+      const material=electron.material.clone();material.transparent=true;material.depthWrite=false;
+      const particle=new THREE.Mesh(electron.geometry,material);
+      particle.name='passing-electron-'+index;particle.scale.setScalar(.85);
+      const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowMap,transparent:true,opacity:.36,depthWrite:false,blending:THREE.AdditiveBlending}));
+      halo.scale.set(1.2,1.2,1);particle.add(halo);
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(20*3),3));
+      const tint=new Float32Array(20*3);
+      for(let j=0;j<20;j++) {const fade=1-j/19;tint.set([.18*fade,.8*fade,.44*fade],j*3);}
+      geometry.setAttribute('color',new THREE.BufferAttribute(tint,3));
+      const tail=new THREE.Line(geometry,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false}));
+      tail.frustumCulled=false;particle.visible=tail.visible=false;scene.add(particle,tail);
+      return {particle,halo,tail};
+    });
     const focusWorld=new THREE.Vector3(), trailPoint=new THREE.Vector3();
     // A continuous, curved trajectory through interstitial space. Neither
     // coordinate is snapped to lattice sites or constrained to lattice bonds.
     function electronPosition(t,target) {
-      return target.set(2.5*Math.sin(t*.28)+1.6*Math.sin(t*.51+.9),.95+.06*Math.sin(t*.82),-t*.95+1.3*Math.sin(t*.23));
+      return target.fromArray(journeyPosition(t));
     }
 
     function render() {
@@ -133,6 +180,17 @@
         positions.setXYZ(j,trailPoint.x,trailPoint.y,trailPoint.z);
       }
       positions.needsUpdate=true;
+      const encounters=passingElectrons(time);
+      passing.forEach(({particle,halo,tail},index)=>{
+        const encounter=encounters[index];
+        particle.visible=tail.visible=Boolean(encounter);
+        if(!encounter) return;
+        particle.position.fromArray(encounter.points[0]);
+        particle.material.opacity=encounter.opacity;
+        halo.material.opacity=.36*encounter.opacity;tail.material.opacity=.45*encounter.opacity;
+        const points=tail.geometry.attributes.position;
+        encounter.points.forEach((p,i)=>points.setXYZ(i,...p));points.needsUpdate=true;
+      });
       renderer.render(scene,camera);
     }
     renderScene=render;
@@ -196,7 +254,7 @@
     const forward=unit(eye.map(x=>-x));
     const right=unit([-forward[2],0,forward[0]]);
     const up=[right[1]*forward[2]-right[2]*forward[1],right[2]*forward[0]-right[0]*forward[2],right[0]*forward[1]-right[1]*forward[0]];
-    const path=t=>[2.5*Math.sin(t*.28)+1.6*Math.sin(t*.51+.9),.95+.06*Math.sin(t*.82),-t*.95+1.3*Math.sin(t*.23)];
+    const path=journeyPosition;
     function project(p) {
       const rel=p.map((v,i)=>v-eye[i]),z=dot(rel,forward);
       if(z<.15||z>85) return null;
@@ -217,6 +275,13 @@
       gradient.addColorStop(.55,green?'#35b378':'#2959bb');
       gradient.addColorStop(1,green?'#105d3b':'#0c2458');
       ctx.fillStyle=gradient;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+    }
+    function drawElectron(p,alpha,radius=.21,halo=.7) {
+      const r=halo*p.scale;
+      const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+      glow.addColorStop(0,'rgba(131,255,186,.42)');glow.addColorStop(1,'rgba(40,176,117,0)');
+      ctx.globalAlpha=alpha;ctx.fillStyle=glow;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);
+      ball(p,radius,true);
     }
     resizeScene=()=>{
       ({width,height}=viewport.getBoundingClientRect());
@@ -243,10 +308,20 @@
         const at=length=>project(pos.map((v,i)=>v+dir[i]*length));
         objects.push({kind:'spin',p,base:at(.58),tip:at(.815),z:p.z});
       }
+      for(const encounter of passingElectrons(time)) {
+        const points=encounter.points.map(project),p=points[0];
+        if(p) objects.push({kind:'electron',p,z:p.z,opacity:encounter.opacity});
+        for(let j=1;j<points.length;j++) {
+          const a=points[j-1],b=points[j];
+          if(a&&b) objects.push({kind:'electron-trail',p:a,q:b,z:(a.z+b.z)/2,opacity:encounter.opacity*(1-j/20)*.45});
+        }
+      }
       objects.sort((a,b)=>b.z-a.z);
       for(const o of objects) {
         const alpha=Math.exp(-Math.pow(.041*o.z,2));
         if(o.kind==='rod') {line(o.p,o.q,'#7087ad',Math.max(.3,.048*(o.p.scale+o.q.scale)/2),alpha*.8);continue;}
+        if(o.kind==='electron-trail') {line(o.p,o.q,'#61cc99',1.1,alpha*o.opacity);continue;}
+        if(o.kind==='electron') {drawElectron(o.p,alpha*o.opacity,.21*.85,.55);continue;}
         const {p,base,tip}=o;
         if(base&&tip) {
           line(p,base,'#c54742',Math.max(.6,.05*p.scale),alpha);
@@ -267,11 +342,7 @@
         if(p&&previous) line(previous,p,'#61cc99',1.1,(1-j/90)*.65);
         previous=p;
       }
-      const center=project([0,0,0]),radius=.7*center.scale;
-      const glow=ctx.createRadialGradient(center.x,center.y,0,center.x,center.y,radius);
-      glow.addColorStop(0,'rgba(131,255,186,.42)');glow.addColorStop(1,'rgba(40,176,117,0)');
-      ctx.globalAlpha=1;ctx.fillStyle=glow;ctx.fillRect(center.x-radius,center.y-radius,radius*2,radius*2);
-      ball(center,.21,true);ctx.globalAlpha=1;
+      drawElectron(project([0,0,0]),1);ctx.globalAlpha=1;
     };
     viewport.dataset.renderer='canvas';
   }
