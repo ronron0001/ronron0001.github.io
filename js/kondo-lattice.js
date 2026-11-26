@@ -16,29 +16,141 @@
     return [2.5*Math.sin(t*.28)+1.6*Math.sin(t*.51+.9),.95+.06*Math.sin(t*.82),-t*.95+1.3*Math.sin(t*.23)];
   }
 
-  // Occasional encounters, shared by both renderers. Each electron travels in
-  // world space in the opposite direction, passing alternately on either side.
-  // Fixed encounter times keep motion continuous through pauses and GPU loss.
-  function passingElectrons(t) {
-    const focus=journeyPosition(t),encounters=[];
-    const cycle=Math.floor((t-16)/13);
+  const trafficCount=7;
+  const swarmAt=createElectronSwarm();
+
+  // A small, shared steering simulation drives both renderers. The camera rides
+  // with the focal electron, including its own evasive turns, so it stays centered.
+  function createElectronSwarm() {
+    const dt=1/60,historyLength=400,agents=[];
+    const headings=[0,.85,-.95,1.5,-1.55,2.5,-2.55];
+    let elapsed=0,cachedTime=-1,cached;
     const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
-    for(let id=Math.max(0,cycle-1);id<=cycle+1;id++) {
-      const crossingTime=16+id*13+1.5*Math.sin(id*1.73),age=t-crossingTime;
-      if(age < -8 || age > 3.8) continue;
-      const crossing=journeyPosition(crossingTime),side=id%2===0?1:-1;
-      const offset=side*(1.5+.2*Math.sin(id*2.17));
-      const points=Array.from({length:20},(_,i)=>{
-        const a=age-i*.045;
-        return [
-          crossing[0]+offset+.25*Math.sin(a*.65+id)-focus[0],
-          crossing[1]+.08*Math.sin(a*.55+id*.7)-focus[1],
-          crossing[2]+a*2.8-focus[2]
-        ];
-      });
-      encounters.push({id,points,opacity:smooth((age+8)/1.2)*smooth((3.8-age)/1.1)});
+    function target(agent,t) {
+      if(agent.id<0) return {p:journeyPosition(t),v:[.7*Math.cos(t*.28)+.816*Math.cos(t*.51+.9),.0492*Math.cos(t*.82),-.95+.299*Math.cos(t*.23)]};
+      const a=t-agent.crossing,phase=agent.id*1.7+agent.generation*.9;
+      const wave=agent.amplitude*Math.sin(a*.8+phase)+.3*Math.sin(a*1.45+phase*1.7);
+      const waveV=agent.amplitude*.8*Math.cos(a*.8+phase)+.435*Math.cos(a*1.45+phase*1.7);
+      const [dx,dz]=agent.direction,[cx,cy,cz]=agent.center;
+      return {
+        p:[cx+dx*agent.speed*a+dz*wave,cy+.1*Math.sin(a*.65+phase),cz+dz*agent.speed*a-dx*wave],
+        v:[dx*agent.speed+dz*waveV,.065*Math.cos(a*.65+phase),dz*agent.speed-dx*waveV]
+      };
     }
-    return encounters;
+    function remember(agent,reset=false) {
+      if(reset) {agent.cursor=0;agent.count=1;}
+      else {agent.cursor=(agent.cursor+1)%historyLength;agent.count=Math.min(historyLength,agent.count+1);}
+      agent.history.set(agent.p,agent.cursor*3);
+    }
+    function respawn(agent,birth,generation,t) {
+      agent.birth=birth;agent.generation=generation;
+      agent.life=16+1.4*Math.sin(agent.id*1.9+generation*.6);
+      agent.crossing=birth+7.5;
+      const angle=headings[agent.id]+.18*Math.sin(agent.id+generation*1.4);
+      agent.direction=[Math.sin(angle),Math.cos(angle)];
+      agent.speed=2.15+.25*Math.sin(agent.id*2.1+generation);
+      agent.amplitude=.9+.3*Math.pow(Math.sin(agent.id*2.3),2);
+      agent.center=journeyPosition(agent.crossing);
+      agent.center[0]+=(agent.id===0?.3:2.6*Math.sin(agent.id*2.2+generation*.8));
+      agent.center[2]-=agent.id===0?.5:1+(agent.id%4)*2.6;
+      const initial=target(agent,t);agent.p=initial.p;agent.v=initial.v;remember(agent,true);
+    }
+    function opacity(agent,t) {
+      if(agent.id<0) return 1;
+      return smooth((t-agent.birth)/1.4)*smooth((agent.birth+agent.life-t)/1.4);
+    }
+    function initialize() {
+      agents.length=0;elapsed=0;cachedTime=-1;
+      for(let id=-1;id<trafficCount;id++) {
+        const agent={id,history:new Float64Array(historyLength*3),cursor:0,count:0};
+        if(id<0) {const initial=target(agent,0);agent.p=initial.p;agent.v=initial.v;remember(agent,true);}
+        else respawn(agent,-id*2.2,0,0);
+        agents.push(agent);
+      }
+    }
+    function advance() {
+      elapsed+=dt;
+      const forces=[];
+      for(const agent of agents) {
+        if(agent.id>=0&&elapsed>=agent.birth+agent.life) respawn(agent,agent.birth+agent.life,agent.generation+1,elapsed);
+        const aim=target(agent,elapsed);
+        forces.push(aim.v.map((v,k)=>2.6*(v-agent.v[k])+.55*(aim.p[k]-agent.p[k])));
+      }
+      for(let i=0;i<agents.length;i++) for(let j=i+1;j<agents.length;j++) {
+        const a=agents[i],b=agents[j];
+        if(Math.min(opacity(a,elapsed),opacity(b,elapsed))<.15) continue;
+        let x=a.p[0]-b.p[0],z=a.p[2]-b.p[2],distance=Math.hypot(x,z);
+        if(distance>6) continue;
+        if(distance<.0001) {x=.001;z=.001;distance=Math.hypot(x,z);}
+        let fx=0,fz=0;
+        if(distance<2.2) {
+          const push=11*Math.pow(1-distance/2.2,2);
+          fx+=x/distance*push;fz+=z/distance*push;
+        }
+        const vx=a.v[0]-b.v[0],vz=a.v[2]-b.v[2],speed2=vx*vx+vz*vz;
+        if(speed2>.01) {
+          const ahead=-(x*vx+z*vz)/speed2;
+          const miss=Math.hypot(x+vx*ahead,z+vz*ahead);
+          if(ahead>0&&ahead<1.5&&miss<1.5) {
+            // Anticipate a crossing and steer both particles sideways before
+            // they meet. A consistent handedness avoids left/right flicker.
+            const turn=5*(1-miss/1.5)*(1-ahead/1.5),speed=Math.sqrt(speed2);
+            fx+=vz/speed*turn;fz-=vx/speed*turn;
+          }
+        }
+        forces[i][0]+=fx;forces[i][2]+=fz;
+        forces[j][0]-=fx;forces[j][2]-=fz;
+      }
+      agents.forEach((agent,i)=>{
+        const acceleration=Math.hypot(...forces[i]),scale=Math.min(1,7/Math.max(acceleration,.001));
+        for(let k=0;k<3;k++) agent.v[k]+=forces[i][k]*scale*dt;
+        const speed=Math.hypot(...agent.v),limit=agent.id<0?2.5:4.5;
+        if(speed>limit) agent.v=agent.v.map(v=>v*limit/speed);
+        for(let k=0;k<3;k++) agent.p[k]+=agent.v[k]*dt;
+      });
+      // A short-range constraint prevents overlap during a crowded crossing.
+      // At the fixed small timestep, corrections stay tiny and move both agents.
+      for(let iteration=0;iteration<3;iteration++) {
+        for(let i=0;i<agents.length;i++) for(let j=i+1;j<agents.length;j++) {
+          const a=agents[i],b=agents[j];
+          if(Math.min(opacity(a,elapsed),opacity(b,elapsed))<.15) continue;
+          let x=a.p[0]-b.p[0],z=a.p[2]-b.p[2],distance=Math.hypot(x,z);
+          if(distance>=1) continue;
+          if(distance<.0001) {x=.001;z=.001;distance=Math.hypot(x,z);}
+          const nx=x/distance,nz=z/distance,correction=(1-distance)*.5;
+          a.p[0]+=nx*correction;a.p[2]+=nz*correction;b.p[0]-=nx*correction;b.p[2]-=nz*correction;
+          const closing=(a.v[0]-b.v[0])*nx+(a.v[2]-b.v[2])*nz;
+          if(closing<0) {
+            a.v[0]-=nx*closing*.5;a.v[2]-=nz*closing*.5;
+            b.v[0]+=nx*closing*.5;b.v[2]+=nz*closing*.5;
+          }
+        }
+      }
+      agents.forEach(agent=>remember(agent));
+    }
+    function historyPoint(agent,ago,remainder) {
+      const steps=(ago-remainder)/dt;
+      if(steps<0) return agent.p.map((p,k)=>p+agent.v[k]*-steps*dt);
+      const newer=Math.min(Math.floor(steps),agent.count-1),older=Math.min(newer+1,agent.count-1),blend=steps-Math.floor(steps);
+      const a=((agent.cursor-newer+historyLength)%historyLength)*3,b=((agent.cursor-older+historyLength)%historyLength)*3;
+      return [0,1,2].map(k=>agent.history[a+k]*(1-blend)+agent.history[b+k]*blend);
+    }
+    initialize();
+    return t=>{
+      if(t===cachedTime) return cached;
+      if(t<elapsed) initialize();
+      while(elapsed+dt<=t) advance();
+      const remainder=t-elapsed,focus=historyPoint(agents[0],0,remainder);
+      cached={
+        focus,
+        trail:Array.from({length:90},(_,i)=>historyPoint(agents[0],i*.065,remainder)),
+        particles:agents.slice(1).map(agent=>({
+          id:agent.id,opacity:opacity(agent,t),
+          points:Array.from({length:20},(_,i)=>historyPoint(agent,i*.045,remainder).map((p,k)=>p-focus[k]))
+        }))
+      };
+      cachedTime=t;return cached;
+    };
   }
 
   try {
@@ -115,8 +227,8 @@
     trailGeometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
     const trail=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));
     trail.frustumCulled=false;scene.add(trail);
-    // Reuse two small meshes: encounter windows can overlap at most twice.
-    const passing=Array.from({length:2},(_,index)=>{
+    // Fixed-size reusable pool; respawning does not allocate new GPU resources.
+    const passing=Array.from({length:trafficCount},(_,index)=>{
       const material=electron.material.clone();material.transparent=true;material.depthWrite=false;
       const particle=new THREE.Mesh(electron.geometry,material);
       particle.name='passing-electron-'+index;particle.scale.setScalar(.85);
@@ -134,12 +246,9 @@
     const focusWorld=new THREE.Vector3(), trailPoint=new THREE.Vector3();
     // A continuous, curved trajectory through interstitial space. Neither
     // coordinate is snapped to lattice sites or constrained to lattice bonds.
-    function electronPosition(t,target) {
-      return target.fromArray(journeyPosition(t));
-    }
-
     function render() {
-      electronPosition(time,focusWorld);
+      const traffic=swarmAt(time);
+      focusWorld.fromArray(traffic.focus);
       camera.position.set(1.4,3.0,7.3);
       camera.lookAt(electron.position);
       const centerCol=Math.floor(focusWorld.x/spacing);
@@ -176,11 +285,11 @@
       for(const mesh of [atoms,bands,shafts,tips,rods]) mesh.instanceMatrix.needsUpdate=true;
       const positions=trailGeometry.attributes.position;
       for(let j=0;j<trailCount;j++) {
-        electronPosition(time-j*.065,trailPoint).sub(focusWorld);
+        trailPoint.fromArray(traffic.trail[j]).sub(focusWorld);
         positions.setXYZ(j,trailPoint.x,trailPoint.y,trailPoint.z);
       }
       positions.needsUpdate=true;
-      const encounters=passingElectrons(time);
+      const encounters=traffic.particles;
       passing.forEach(({particle,halo,tail},index)=>{
         const encounter=encounters[index];
         particle.visible=tail.visible=Boolean(encounter);
@@ -254,7 +363,6 @@
     const forward=unit(eye.map(x=>-x));
     const right=unit([-forward[2],0,forward[0]]);
     const up=[right[1]*forward[2]-right[2]*forward[1],right[2]*forward[0]-right[0]*forward[2],right[0]*forward[1]-right[1]*forward[0]];
-    const path=journeyPosition;
     function project(p) {
       const rel=p.map((v,i)=>v-eye[i]),z=dot(rel,forward);
       if(z<.15||z>85) return null;
@@ -292,7 +400,7 @@
     };
     renderScene=()=>{
       ctx.globalAlpha=1;ctx.fillStyle='#040910';ctx.fillRect(0,0,width,height);ctx.lineCap='round';
-      const focus=path(time),spacing=2.5;
+      const traffic=swarmAt(time),focus=traffic.focus,spacing=2.5;
       const centerCol=Math.floor(focus[0]/spacing),centerRow=Math.floor(focus[2]/spacing);
       const objects=[];
       for(let row=0;row<25;row++) for(let col=0;col<15;col++) {
@@ -308,7 +416,7 @@
         const at=length=>project(pos.map((v,i)=>v+dir[i]*length));
         objects.push({kind:'spin',p,base:at(.58),tip:at(.815),z:p.z});
       }
-      for(const encounter of passingElectrons(time)) {
+      for(const encounter of traffic.particles) {
         const points=encounter.points.map(project),p=points[0];
         if(p) objects.push({kind:'electron',p,z:p.z,opacity:encounter.opacity});
         for(let j=1;j<points.length;j++) {
@@ -338,7 +446,7 @@
       }
       let previous=null;
       for(let j=89;j>=0;j--) {
-        const p=project(path(time-j*.065).map((v,i)=>v-focus[i]));
+        const p=project(traffic.trail[j].map((v,i)=>v-focus[i]));
         if(p&&previous) line(previous,p,'#61cc99',1.1,(1-j/90)*.65);
         previous=p;
       }
