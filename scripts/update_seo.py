@@ -85,7 +85,7 @@ def metadata(path, source, paths):
     data={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage','url':url,'name':name,'description':desc,'inLanguage':lang,'author':person,'isPartOf':{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Takuya Matsumoto / 松本 卓也'}}
     if path in ['index.html','index-e.html','cv.html','cv-e.html']:
         data['@type']='ProfilePage'; data['mainEntity']=person
-    if re.fullmatch(r'blog/\d{8}(?:-e)?\.html',path):
+    if re.fullmatch(r'blog/\d{8}(?:_\d+)?(?:-e)?\.html',path):
         date=path.split('/')[1][:8]
         data['@type']='BlogPosting';data['headline']=name.split(' | ')[0]
         data['datePublished']=f'{date[:4]}-{date[4:6]}-{date[6:8]}'

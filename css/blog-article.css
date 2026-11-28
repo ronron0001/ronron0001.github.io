@@ -1,0 +1,60 @@
+/* Photo essays keep the original framing and a comfortable reading width. */
+body.has-theme #main.blog-post--illustrated {
+  max-width: 760px;
+}
+body.has-theme #main.blog-post--illustrated h1 {
+  margin-bottom: 16px;
+  padding-bottom: 24px;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.blog-post--illustrated .blog-title-part {
+  display: inline-block;
+  max-width: 100%;
+}
+.blog-post--illustrated .blog-meta {
+  margin-bottom: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.blog-post--illustrated .blog-photo {
+  min-width: 0;
+  margin: 28px auto 36px;
+}
+.blog-post--illustrated .blog-photo--portrait {
+  max-width: 420px;
+}
+.blog-post--illustrated .blog-photo--landscape {
+  max-width: 680px;
+}
+.blog-post--illustrated .blog-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.blog-post--illustrated .blog-photo figcaption {
+  padding: 10px 0 0;
+  line-height: 1.65;
+  text-align: left;
+}
+.blog-post--illustrated .blog-photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 28px 0 36px;
+}
+.blog-post--illustrated .blog-photo-pair .blog-photo {
+  margin: 0;
+}
+@media (max-width: 540px) {
+  .blog-post--illustrated .blog-photo-pair {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .blog-post--illustrated .blog-photo-pair .blog-photo {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
