@@ -5,7 +5,7 @@ body.has-theme #main.blog-post--illustrated {
 body.has-theme #main.blog-post--illustrated h1 {
   margin-bottom: 16px;
   padding-bottom: 24px;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
   letter-spacing: -.03em;
   text-wrap: balance;
 }

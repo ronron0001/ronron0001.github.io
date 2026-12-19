@@ -1,0 +1,59 @@
+/* Research topics use native disclosure controls, including keyboard support. */
+body.has-theme #main .research-topic > .toggle-summary {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  padding: 20px 24px;
+}
+
+body.has-theme #main .research-topic > .toggle-summary::before {
+  flex: 0 0 1em;
+  margin: 0;
+}
+
+body.has-theme #main .research-topic > .toggle-summary h2 {
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+body.has-theme #main .research-topic > .toggle-summary:hover h2 {
+  color: var(--site-accent);
+}
+
+.research-detail {
+  padding: 8px 28px 24px;
+}
+
+body.has-theme #main .research-detail > p:first-child { margin-top: 20px; }
+body.has-theme #main .research-detail > h3 { padding-left: 12px; border-left: 3px solid var(--site-heading); }
+
+.research-equation {
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 18px 16px;
+  overflow-x: auto;
+  border-left: 2px solid var(--site-border);
+  border-radius: 6px;
+  background: var(--site-tint);
+}
+
+.research-equation math {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+body.has-theme #main .research-note {
+  color: var(--site-muted);
+  font-size: .875rem;
+}
+
+@media (max-width: 600px) {
+  body.has-theme #main .research-topic > .toggle-summary { padding: 16px; gap: .4rem; }
+  body.has-theme #main .research-topic > .toggle-summary h2 { font-size: 1.0625rem; }
+  .research-detail { padding: 4px 18px 18px; }
+  .research-equation { padding: 16px 12px; }
+}

@@ -114,6 +114,8 @@
     var paperItems = document.querySelectorAll("#papers ol > li");
     numberFromBottom(Array.prototype.slice.call(paperItems));
 
+    numberFromBottom(cardsAfterHeading("preprints"));
+    numberFromBottom(cardsAfterHeading("journal-articles"));
     numberFromBottom(cardsAfterHeading("oral"));
     numberFromBottom(cardsAfterHeading("poster"));
   }
@@ -148,7 +150,7 @@
 
     function sortPublications() {
       var direction = select.value === "asc" ? 1 : -1;
-      ["papers-heading", "oral", "poster"].forEach(function (id) {
+      ["papers-heading", "preprints", "journal-articles", "oral", "poster"].forEach(function (id) {
         var heading = document.getElementById(id);
         if (!heading) return;
         var years = [], el = heading.nextElementSibling;
