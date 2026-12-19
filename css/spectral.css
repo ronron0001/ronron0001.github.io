@@ -1,0 +1,43 @@
+.spectral-toc, .spectral-buttons { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.spectral-toc { padding: 16px; margin: 24px 0; background: var(--site-tint); }
+.spectral-panel { padding: 22px; margin: 24px 0; border: 1px solid var(--site-border); border-radius: 8px; }
+.spectral-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; margin: 20px 0; }
+.spectral-controls > div { min-width: 0; }
+.spectral-controls label { display: block; margin-bottom: 6px; }
+body.has-theme.page-simulator .spectral-controls input, body.has-theme.page-simulator .spectral-controls select { box-sizing: border-box; width: 100%; min-width: 0; padding: 8px; color: var(--site-text); background: var(--site-surface); border: 1px solid var(--site-border); border-radius: 4px; }
+body.has-theme.page-simulator .spectral-buttons button { width: auto; height: auto; min-height: 42px; margin: 0; padding: 8px 14px; font: inherit; color: var(--site-text); background: var(--site-surface); border: 1px solid var(--site-border); border-radius: 5px; cursor: pointer; }
+body.has-theme.page-simulator .spectral-buttons button:hover { background: var(--site-tint); }
+body.has-theme.page-simulator .spectral-buttons button:disabled { opacity: .5; cursor: default; }
+.spectral-status { padding: 12px 16px; background: var(--site-tint); border-radius: 5px; }
+.spectral-progress { width: 100%; }
+.spectral-note { font-size: .9rem; line-height: 1.8; }
+.spectral-readouts { display: flex; flex-wrap: wrap; gap: 12px; }
+.spectral-readouts > div { flex: 1 1 180px; padding: 12px; background: var(--site-tint); }
+.spectral-readouts dt { font-size: .85rem; }
+.spectral-readouts dd { margin: 6px 0 0; font-size: 1.15rem; }
+body.has-theme.page-simulator canvas.spectral-plot { display: block; width: 100%; max-width: 100%; border: 1px solid var(--site-border); box-sizing: border-box; }
+body.has-theme.page-simulator #tbgCanvas { display: block; width: 100%; max-width: 720px; height: auto; background: #fafbf9; border: 1px solid var(--site-border); margin: 0 auto; }
+.spectral-details { border: 1px solid var(--site-border); padding: 16px; margin: 24px 0; }
+.spectral-details summary { cursor: pointer; font-weight: 600; }
+.spectral-table-wrap { overflow-x: auto; }
+.spectral-table { width: 100%; border-collapse: collapse; }
+.spectral-table th, .spectral-table td { padding: 10px; border: 1px solid var(--site-border); text-align: left; }
+.spectral-table th { background: var(--site-tint); }
+body.has-theme.page-simulator mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.spectral-diagram { display: block; max-width: 100%; width: 400px; margin: 16px auto; color: var(--site-text); }
+@media(max-width:550px) { .spectral-controls { grid-template-columns: minmax(0,1fr); } .spectral-panel { padding: 12px; } }
+.bm-band-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+.bm-band-option { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--site-border); border-radius: 5px; }
+.bm-band-option label { display: flex; align-items: center; gap: 7px; font-size: .9rem; cursor: pointer; }
+.bm-band-option input[type="color"] { width: 34px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
+.bm-view-buttons { margin: 16px 0; }
+.bm-viewport { position: relative; width: 100%; height: clamp(390px, 65vw, 580px); border: 1px solid var(--site-border); box-sizing: border-box; overflow: hidden; background: var(--site-tint); }
+body.has-theme.page-simulator .bm-viewport canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: 100%; }
+#bmSurface { touch-action: none; cursor: grab; }
+#bmSurface:active { cursor: grabbing; }
+#bmSurface:focus-visible { outline: 2px solid var(--site-accent); outline-offset: -3px; }
+#bmAxes { pointer-events: none; }
+
+.moire-toggles { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 16px 0; }
+body.has-theme.page-simulator .spectral-controls input[type="range"] { padding: 0; height: 30px; margin-top: 6px; accent-color: var(--site-accent); cursor: pointer; }
+body.has-theme.page-simulator .spectral-controls input:disabled { opacity: .45; cursor: default; }

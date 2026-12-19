@@ -1,0 +1,66 @@
+body.has-theme.page-simulator #ising-simulator .control-panel,
+body.has-theme.page-simulator #survey-simulator .control-panel {
+  width: min(100%, 440px);
+  margin: 0 auto 16px;
+}
+body.has-theme.page-simulator #ising-simulator .input-row,
+body.has-theme.page-simulator #survey-simulator .input-row {
+  width: 100%;
+  gap: 12px;
+}
+body.has-theme.page-simulator .input-row label { flex: 1; }
+body.has-theme.page-simulator #ising-simulator .input-row input,
+body.has-theme.page-simulator #survey-simulator .input-row input,
+body.has-theme.page-simulator .input-row select {
+  box-sizing: border-box;
+  width: 160px;
+  min-width: 0;
+  padding: 6px;
+  color: var(--site-text);
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  border-radius: 4px;
+}
+.ising-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+body.has-theme.page-simulator .ising-status {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: var(--site-tint);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+body.has-theme.page-simulator #ising-simulator .plot-area,
+body.has-theme.page-simulator #survey-simulator .plot-area {
+  display: flex;
+  width: 100%;
+  gap: 24px;
+}
+body.has-theme.page-simulator #ising-simulator .ising-plot,
+body.has-theme.page-simulator #survey-simulator .ising-plot {
+  flex: 1 1 300px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+#spin-panel-2[hidden] { display: none; }
+body.has-theme.page-simulator #survey-simulator canvas,
+body.has-theme.page-simulator #magChart {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto;
+  border: none;
+}
+.ising-history { width: 100%; max-width: 760px; }
+body.has-theme.page-simulator #main mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+@media (max-width: 480px) {
+  body.has-theme.page-simulator .input-row { flex-wrap: wrap; }
+  body.has-theme.page-simulator .input-row label { flex-basis: 100%; }
+  body.has-theme.page-simulator #ising-simulator .input-row input,
+  body.has-theme.page-simulator #survey-simulator .input-row input,
+  body.has-theme.page-simulator .input-row select { width: 100%; }
+}

@@ -28,3 +28,8 @@ Source: https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js
 Project: https://github.com/dolanmiu/docx
 License: docx-LICENSE.txt
 Generates editable, text-only .docx files directly from the same CV DOM as PDF.
+
+three.classic.min.js is a classic-script wrapper of the same pinned r170 source.
+Generated without network access by: node scripts/build-three-classic.cjs
+It retains the source license and is used for TBG 3D band surfaces, including
+file:// pages where importing local ES modules would be blocked by the browser.
