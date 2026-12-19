@@ -52,11 +52,6 @@ body.has-theme.page-simulator #magChart {
   border: none;
 }
 .ising-history { width: 100%; max-width: 760px; }
-body.has-theme.page-simulator #main mjx-container[display="true"] {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
 @media (max-width: 480px) {
   body.has-theme.page-simulator .input-row { flex-wrap: wrap; }
   body.has-theme.page-simulator .input-row label { flex-basis: 100%; }

@@ -1,0 +1,39 @@
+/* Keep prose resets out of MathJax's measured typesetting boxes. */
+body.has-theme #main mjx-container,
+body.has-theme #main mjx-container * {
+  box-sizing: content-box;
+  max-width: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Padding includes room for descenders and a horizontal scrollbar. */
+body.has-theme #main mjx-container[display="true"],
+body.has-theme #main mjx-container.math-scroll {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 1em 0;
+  padding: .75em .25em 1em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: left;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-muted) var(--site-tint);
+}
+
+/* Auto margins center a short equation; a long one starts at its left edge. */
+body.has-theme #main mjx-container[display="true"] > mjx-math,
+body.has-theme #main mjx-container.math-scroll > mjx-math {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+}
+
+body.has-theme #main mjx-container::-webkit-scrollbar { height: 8px; }
+body.has-theme #main mjx-container::-webkit-scrollbar-track { background: var(--site-tint); }
+body.has-theme #main mjx-container::-webkit-scrollbar-thumb { background: var(--site-muted); border-radius: 4px; }
+body.has-theme #main mjx-container:focus-visible { outline-offset: 0; }

@@ -698,24 +698,6 @@ blockquote p {
   margin-top: 0.8rem;
 }
 
-/* ===== MathJax 数式用のスタイル調整 ===== */
-
-mjx-container * {
-  font-family: Arial, sans-serif !important;
-  font-style: italic !important;
-}
-
-mjx-mi {
-  font-family: Arial, sans-serif !important;
-  font-style: italic !important;
-}
-
-mjx-container[display="true"] {
-  font-size: 130%;
-  margin: 1em auto;
-  text-align: center !important;
-}
-
 /* fade-in用 初期状態 */
 /* === 初期スタイル（共通）=== */
 .fade-in-up,

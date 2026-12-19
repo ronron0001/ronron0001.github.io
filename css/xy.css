@@ -43,7 +43,6 @@ body.has-theme.page-simulator #survey-simulator.xy-survey canvas { width: 100% !
 body.has-theme .xy-table { width: 100%; border-collapse: collapse; }
 body.has-theme .xy-table th, body.has-theme .xy-table td { padding: 12px; border: 1px solid var(--site-border); text-align: left; }
 body.has-theme .xy-table th { background: var(--site-tint); }
-body.has-theme.page-simulator #main mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 650px) {
   .xy-chart-grid { grid-template-columns: minmax(0, 1fr); }
   .xy-map-window { max-height: 80vh; }
