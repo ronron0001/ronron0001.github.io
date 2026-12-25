@@ -3,13 +3,15 @@
 
 Run: python3 scripts/update_seo.py
 Check without writing: python3 scripts/update_seo.py --check
+Both commands check that internal links use canonical URLs and that all listed
+pages are reachable from the homepage through ordinary HTML links.
 No packages, credentials, network calls, or Google indexing requests required.
 Existing Google verification files are deliberately left byte-for-byte intact.
 """
 from pathlib import Path
 from html import escape, unescape
 from html.parser import HTMLParser
-from urllib.parse import quote
+from urllib.parse import quote, urljoin, urlsplit
 import argparse
 import json
 import re
@@ -35,10 +37,14 @@ DESCRIPTIONS = {
  'access.html': '松本卓也の連絡先とアクセス情報。東北大学理学研究科の所属研究室、所在地、メール連絡先、アクセスマップを掲載しています。',
  'access-e.html': 'Contact and access information for Takuya Matsumoto at Tohoku University, including laboratory location, email address and an access map.',
  'code/2DIsing.html': '二次元イジング模型をブラウザでシミュレーション。温度と相互作用を変え、クラスター更新の有無を比較しながら磁化・比熱と相転移を学ぶ物理教材。松本卓也の物理ノート。',
+ 'code/2DIsing-e.html': 'Simulate the 2D Ising model. Compare Metropolis and Wolff cluster updates, watch spin domains evolve, and plot magnetization and heat capacity against temperature.',
  'code/2D_XYmodel.html': 'BKT転移をXY模型で学ぶ。渦・反渦、相関、ヘリシティ率、比熱を観察し、二次元引力Hubbard模型の平均場pairing温度と位相秩序の近似計算を比較。',
+ 'code/2D_XYmodel-e.html': 'Explore the BKT transition in the 2D XY model. Track vortices and spin correlations, then compare pairing and phase order in the attractive Hubbard model.',
  'code/TBG.html': 'ねじれやgraphene/hBNの格子差によるモアレを観察し、BM模型のバンドを六角形の波数空間上に3D表示。角度・層間結合・バンド数を調整できます。',
+ 'code/TBG-e.html': 'Change the twist angle in bilayer graphene to see moiré patterns and plot the electronic bands of the Bistritzer–MacDonald model in 3D.',
  'code/BMmodel.html': 'BM模型の解説とバンド計算は、ねじれ二層グラフェンのシミュレーターページに統合しました。',
  'code/Hofstadter.html': '正方格子のHofstadterの蝶をブラウザーで計算。磁束とエネルギーの図、磁気サブバンド、Harper方程式を解説し、ホッピングの異方性も比較できます。',
+ 'code/Hofstadter-e.html': 'Plot Hofstadter’s butterfly on a square lattice. Vary the magnetic flux and hopping anisotropy to explore the magnetic subbands of the Harper equation.',
  'sitemap.html': '松本卓也の個人サイトの全ページ一覧。研究・経歴・研究業績・書評・ブログ記事・物理シミュレーターを探せます。',
  'sitemap-e.html': 'Browse all pages on Takuya Matsumoto’s website: research, CV, publications, book reviews, blog posts, physics notes and interactive simulators.'
 }
@@ -104,23 +110,87 @@ def sitemap_html(en, sources):
     head=re.sub(r'<title>.*?</title>','<title>'+('All pages' if en else '全ページ一覧')+' | Takuya Matsumoto / 松本 卓也</title>',head,flags=re.S)
     alternate='sitemap.html' if en else 'sitemap-e.html'
     head=re.sub(r'(<a class="site-lang" href=")[^"]+',r'\g<1>'+alternate,head)
-    groups=[('Pages' if en else 'プロフィール・研究',lambda p:'/' not in p),('Journal' if en else 'ブログ記事',lambda p:p.startswith('blog/')),('Physics notes & simulations' if en else '物理ノート・シミュレーター',lambda p:p.startswith('code/'))]
+    groups = [
+        ('Pages' if en else 'プロフィール・研究', lambda p: not p.startswith(('blog/', 'code/'))),
+        ('Journal' if en else 'ブログ記事', lambda p: p.startswith('blog/')),
+        ('Physics notes & simulations' if en else '物理ノート・シミュレーター', lambda p: p.startswith('code/')),
+    ]
     content=['  <main id="main">','    <h1>'+('All pages' if en else '全ページ一覧')+'</h1>']
     for label, test in groups:
         content.append('    <section class="sitemap-section"><h2>'+label+'</h2><ul class="sitemap-list">')
         for path,source in sorted(sources.items()):
-            if path in REDIRECTS or path.startswith('sitemap') or not test(path):continue
+            if path in REDIRECTS or path in ('sitemap.html', 'sitemap-e.html') or not test(path):continue
             if language(path)!=('en' if en else 'ja') and counterpart(path) in sources:continue
             label=title(source).split(' | ')[0].split(' / ')[0]
             if path in ['index.html','index-e.html']:label='Home' if en else 'ホーム'
             note=' <span lang="ja">（日本語）</span>' if en and language(path)=='ja' else ''
-            content.append(f'      <li><a href="{path}" lang="{language(path)}">{escape(label)}</a>{note}</li>')
+            href = './' if path == 'index.html' else quote(path)
+            content.append(f'      <li><a href="{href}" lang="{language(path)}">{escape(label)}</a>{note}</li>')
         content.append('    </ul></section>')
     content+=['  </main>','</div>','<script src="js/site.js?v=7" defer></script>','']
     return head+'\n'.join(content)+tail
 
+class CrawlPage(HTMLParser):
+    """Inspect the page as served, without relying on JavaScript or hreflang for navigation."""
+
+    def __init__(self, url, source):
+        super().__init__()
+        self.url = url
+        self.links = set()
+        self.canonicals = []
+        self.feed(source)
+        self.close()
+        if self.canonicals != [url]:
+            raise ValueError(f'{url}: expected one self-referencing canonical, got {self.canonicals}')
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in ('link', 'a', 'meta'):
+            return
+        attr = dict(attrs)
+        rel = (attr.get('rel') or '').lower().split()
+        if tag == 'link' and 'canonical' in rel:
+            self.canonicals.append(attr.get('href'))
+        if tag == 'meta' and (attr.get('name') or '').lower() in ('robots', 'googlebot'):
+            if re.search(r'\b(noindex|nofollow|none)\b', attr.get('content') or '', re.I):
+                raise ValueError(f'{self.url}: restrictive robots directive: {attr["content"]}')
+        if tag == 'a' and attr.get('href') and 'nofollow' not in rel:
+            target = urlsplit(urljoin(self.url, attr['href']))
+            if target.hostname == urlsplit(BASE).hostname and target.path.endswith(('/', '.html')):
+                self.links.add(target._replace(query='', fragment='').geturl())
+
+def check_navigation(sources):
+    pages = {}
+    for path, source in sources.items():
+        if path not in REDIRECTS:
+            url = canonical(path)
+            pages[url] = CrawlPage(url, source).links
+    for url, links in pages.items():
+        unknown = links - pages.keys()
+        if unknown:
+            raise ValueError(f'{url}: broken or noncanonical page links: {sorted(unknown)}')
+    reached = set()
+    pending = {canonical('index.html')}
+    while pending:
+        url = pending.pop()
+        reached.add(url)
+        pending.update(pages[url] - reached)
+    missing = pages.keys() - reached
+    if missing:
+        raise ValueError(f'No HTML link path from home to: {sorted(missing)}')
+    return sorted(pages)
+
 def outputs():
-    sources={p.relative_to(ROOT).as_posix():p.read_text() for p in ROOT.rglob('*.html') if not any(part.startswith('.') for part in p.relative_to(ROOT).parts) and not p.name.startswith('google') and '<title>' in p.read_text()}
+    sources = {}
+    for file in ROOT.rglob('*.html'):
+        path = file.relative_to(ROOT)
+        if any(part.startswith(('.', '_')) or part == 'node_modules' for part in path.parts):
+            continue
+        if re.fullmatch(r'google[0-9a-f]+\.html', path.as_posix()):
+            continue
+        source = file.read_text(encoding='utf-8')
+        if '<title>' not in source:
+            raise ValueError(f'{path}: missing <title>, cannot generate search metadata')
+        sources[path.as_posix()] = source
     for source, target in REDIRECTS.items():
         if source not in sources or target not in sources:
             raise ValueError(f'Redirect page missing: {source} -> {target}')
@@ -130,16 +200,14 @@ def outputs():
     for path,source in list(sources.items()):
         source=re.sub(re.escape(START)+'.*?'+re.escape(END)+'\n?', '',source,flags=re.S)
         source=re.sub(r'(<title>.*?</title>)',lambda m:m.group(1)+'\n'+metadata(path,source,sources),source,count=1,flags=re.S)
-        # Keep the sitemap available to crawlers without adding footer controls.
-        source=re.sub(r'\s*<a class="site-map-link".*?</a>', '',source)
         sources[path]=source
+    urls = check_navigation(sources)
     namespace='http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('',namespace)
     root=ET.Element('{'+namespace+'}urlset')
-    for path in sorted(sources):
-        if path in REDIRECTS: continue
+    for url in urls:
         entry=ET.SubElement(root,'{'+namespace+'}url')
-        ET.SubElement(entry,'{'+namespace+'}loc').text=canonical(path)
+        ET.SubElement(entry,'{'+namespace+'}loc').text=url
     ET.indent(root,space='  ')
     sources['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(root,encoding='unicode')+'\n'
     sources['robots.txt']='User-agent: *\nDisallow:\n\nSitemap: '+BASE+'/sitemap.xml\n'
